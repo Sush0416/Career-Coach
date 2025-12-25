@@ -1,0 +1,8 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# Run secret scan before committing
+npm run scan-secrets || exit 1
+
+# Run linting
+npm run lint || exit 1
